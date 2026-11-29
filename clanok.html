@@ -312,7 +312,7 @@
   </footer>
 
   <!-- DÁTA KLUBU A SKRIPT PODSTRÁNKY ČLÁNKU -->
-  <script src="js/data.js"></script>
+  <script src="js/data.js?v=2.2"></script>
   <script>
     let currentArticle = null;
 
@@ -342,7 +342,8 @@
         return;
       }
 
-      currentArticle = articles.find(a => a.id === articleId || a.slug === articleId);
+      const decodedId = articleId ? decodeURIComponent(articleId) : "";
+      currentArticle = articles.find(a => String(a.id) === String(articleId) || String(a.id) === decodedId || a.slug === articleId || a.slug === decodedId);
 
       // Ak sa nenašiel konkrétny článok podľa ID, zobrazíme najnovší
       if (!currentArticle) {

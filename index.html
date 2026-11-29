@@ -646,20 +646,6 @@
   </div>
 
   <!-- ============================================================== -->
-  <!-- MODÁL: DETAIL ČLÁNKU                                          -->
-  <!-- ============================================================== -->
-  <div id="article-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-3xl w-full my-8 relative shadow-2xl overflow-hidden">
-      <button onclick="closeArticleModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/70 text-white hover:text-pink-400 flex items-center justify-center">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <div id="article-modal-content">
-        <!-- JS -->
-      </div>
-    </div>
-  </div>
-
-  <!-- ============================================================== -->
   <!-- MODÁL: LIGHTBOX FOTOGALÉRIE S PODPOROU CELÝCH ALBUMOV (30+ FOTIEK) -->
   <!-- ============================================================== -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-black/95 backdrop-blur-md hidden select-none">
@@ -962,10 +948,19 @@
   </div>
 
   <!-- JAVASCRIPT MODULY -->
-  <script src="js/data.js"></script>
-  <script src="js/sportnet.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/admin.js"></script>
+  <script>
+    // Garantované otvorenie podstránky článku clanok.html
+    function openArticleModal(id) {
+      window.location.href = "clanok.html?id=" + encodeURIComponent(id);
+    }
+    function openArticlePage(id) {
+      window.location.href = "clanok.html?id=" + encodeURIComponent(id);
+    }
+  </script>
+  <script src="js/data.js?v=2.2"></script>
+  <script src="js/sportnet.js?v=2.2"></script>
+  <script src="js/app.js?v=2.2"></script>
+  <script src="js/admin.js?v=2.2"></script>
 
 </body>
 </html>
