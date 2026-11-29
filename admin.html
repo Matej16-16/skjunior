@@ -22,6 +22,38 @@
     .nav-tab-active { background-color: #0F172A; color: #FFFFFF; font-weight: 700; border-left: 4px solid #FF3388; }
     .nav-tab { color: #475569; font-weight: 600; transition: all 0.2s; }
     .nav-tab:hover { background-color: #F8FAFC; color: #0F172A; }
+    
+    /* Vizuálny editor článkov */
+    .editor-btn {
+      transition: all 0.15s;
+    }
+    .editor-btn:hover {
+      background-color: #FCE7F3 !important;
+      color: #DB2777 !important;
+      border-color: #F472B6 !important;
+    }
+    .editor-btn:active {
+      transform: scale(0.95);
+    }
+    #art-content-editor:empty:before {
+      content: attr(data-placeholder);
+      color: #94A3B8;
+      pointer-events: none;
+    }
+    .prose h2 { font-size: 1.45rem; font-weight: 800; margin: 1.2rem 0 0.5rem 0; color: #0F172A; border-left: 4px solid #FF3388; padding-left: 0.65rem; font-family: inherit; text-transform: none; letter-spacing: normal; }
+    .prose h3 { font-size: 1.25rem; font-weight: 700; margin: 1rem 0 0.4rem 0; color: #1E293B; font-family: inherit; text-transform: none; letter-spacing: normal; }
+    .prose h4 { font-size: 1.05rem; font-weight: 600; margin: 0.8rem 0 0.3rem 0; color: #334155; font-family: inherit; text-transform: none; letter-spacing: normal; }
+    .prose p { margin-bottom: 0.75rem; line-height: 1.65; }
+    .prose strong, .prose b { font-weight: 700; color: #0F172A; }
+    .prose em, .prose i { font-style: italic; }
+    .prose u { text-decoration: underline; text-underline-offset: 3px; }
+    .prose ul { list-style-type: disc !important; margin-left: 1.5rem !important; margin-bottom: 0.85rem !important; }
+    .prose ol { list-style-type: decimal !important; margin-left: 1.5rem !important; margin-bottom: 0.85rem !important; }
+    .prose li { margin-bottom: 0.3rem; }
+    .prose blockquote, .prose .highlight-box { border-left: 4px solid #FF3388; background-color: #FFF5F9; padding: 0.75rem 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; color: #1E293B; }
+    .prose small, .prose .text-small { font-size: 0.85rem; color: #64748B; }
+    .prose big, .prose .text-large { font-size: 1.2rem; font-weight: 600; color: #0F172A; }
+    .prose a { color: #FF3388; text-decoration: underline; font-weight: 600; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#0B0F19]">
@@ -623,7 +655,11 @@
 
         <!-- Formulár na nový článok -->
         <div class="admin-card p-6 space-y-4">
-          <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2">Napísať a publikovať nový článok</h3>
+          <input type="hidden" id="art-edit-id" value="">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h3 id="art-form-title" class="text-lg font-bold text-slate-900">Napísať a publikovať nový článok</h3>
+            <span id="art-form-badge" class="hidden text-[10px] font-bold bg-pink-100 text-pink-700 uppercase px-2.5 py-1 rounded">Režim úpravy</span>
+          </div>
           
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
@@ -666,18 +702,113 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Krátky úvod (perex) *</label>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Krátky úvod (perex na titulke) *</label>
             <textarea id="art-excerpt" rows="2" placeholder="Jedna alebo dve vety zhrňujúce článok na titulke..." class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-xs"></textarea>
           </div>
 
+          <!-- Celý obsah článku s formátovaním -->
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Celý obsah článku *</label>
-            <textarea id="art-content" rows="6" placeholder="Napíšte kompletný text správy alebo komentára..." class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-xs"></textarea>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-bold text-slate-700">
+                Celý obsah článku * <span class="text-[11px] font-normal text-slate-500">(s možnosťou formátovania textu)</span>
+              </label>
+              <div class="flex items-center gap-1.5 bg-slate-100 p-0.5 rounded-lg border border-slate-200">
+                <button type="button" id="btn-mode-visual" onclick="switchArticleEditorMode('visual')" class="text-[11px] font-bold px-2.5 py-1 rounded bg-slate-900 text-white shadow-sm transition">
+                  <i class="fa-solid fa-eye mr-1"></i> Vizuálny editor
+                </button>
+                <button type="button" id="btn-mode-html" onclick="switchArticleEditorMode('html')" class="text-[11px] font-bold px-2.5 py-1 rounded bg-transparent text-slate-600 hover:text-slate-900 transition">
+                  <i class="fa-solid fa-code mr-1"></i> HTML kód
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel nástrojov (Toolbar) -->
+            <div id="art-editor-toolbar" class="bg-slate-100 border border-slate-300 border-b-0 rounded-t-lg p-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-700 select-none">
+              <!-- Veľkosť písma a nadpisy -->
+              <div class="flex items-center border-r border-slate-300 pr-2 mr-0.5">
+                <select id="art-format-block" onchange="formatDoc('formatBlock', this.value); this.value='';" class="bg-white border border-slate-300 rounded px-2 py-1 text-xs font-semibold focus:outline-none focus:border-pink-500">
+                  <option value="" disabled selected>Veľkosť písma / Nadpis</option>
+                  <option value="<h2>">Veľký nadpis (H2)</option>
+                  <option value="<h3>">Stredný nadpis (H3)</option>
+                  <option value="<h4>">Podnadpis (H4)</option>
+                  <option value="<p>">Normálny odstavec (P)</option>
+                </select>
+              </div>
+
+              <!-- Hrubé, kurzíva, podčiarknuté -->
+              <div class="flex items-center gap-1 border-r border-slate-300 pr-2 mr-0.5">
+                <button type="button" onclick="formatDoc('bold')" class="editor-btn p-1.5 px-2 bg-white hover:bg-pink-50 hover:text-pink-600 rounded border border-slate-200 font-bold" title="Hrubé písmo (Bold)">
+                  <i class="fa-solid fa-bold"></i>
+                </button>
+                <button type="button" onclick="formatDoc('italic')" class="editor-btn p-1.5 px-2 bg-white hover:bg-pink-50 hover:text-pink-600 rounded border border-slate-200 italic" title="Kurzíva (Italic)">
+                  <i class="fa-solid fa-italic"></i>
+                </button>
+                <button type="button" onclick="formatDoc('underline')" class="editor-btn p-1.5 px-2 bg-white hover:bg-pink-50 hover:text-pink-600 rounded border border-slate-200 underline" title="Podčiarknuté (Underline)">
+                  <i class="fa-solid fa-underline"></i>
+                </button>
+              </div>
+
+              <!-- Rýchle zväčšenie / zmenšenie písma -->
+              <div class="flex items-center gap-1 border-r border-slate-300 pr-2 mr-0.5">
+                <button type="button" onclick="formatFontSize('large')" class="editor-btn p-1.5 px-2.5 bg-white hover:bg-pink-50 hover:text-pink-600 rounded border border-slate-200 font-bold flex items-center gap-1" title="Zväčšiť označené písmo">
+                  <span class="text-sm font-black">A<sup class="text-[9px] text-pink-600">▲</sup></span> <span class="hidden sm:inline">Väčšie</span>
+                </button>
+                <button type="button" onclick="formatFontSize('small')" class="editor-btn p-1.5 px-2.5 bg-white hover:bg-pink-50 hover:text-pink-600 rounded border border-slate-200 text-xs flex items-center gap-1" title="Zmenšiť označené písmo (poznámka)">
+                  <span class="text-[11px] font-bold text-slate-500">A<sub class="text-[9px] text-slate-400">▼</sub></span> <span class="hidden sm:inline">Menšie</span>
+                </button>
+              </div>
+
+              <!-- Zoznamy s odrážkami -->
+              <div class="flex items-center gap-1 border-r border-slate-300 pr-2 mr-0.5">
+                <button type="button" onclick="formatDoc('insertUnorderedList')" class="editor-btn p-1.5 px-2 bg-white hover:bg-pink-50 hover:text-pink-600 rounded border border-slate-200" title="Zoznam s odrážkami (bodky)">
+                  <i class="fa-solid fa-list-ul"></i>
+                </button>
+                <button type="button" onclick="formatDoc('insertOrderedList')" class="editor-btn p-1.5 px-2 bg-white hover:bg-pink-50 hover:text-pink-600 rounded border border-slate-200" title="Číslovaný zoznam (1, 2, 3)">
+                  <i class="fa-solid fa-list-ol"></i>
+                </button>
+              </div>
+
+              <!-- Klubová ružová farba textu -->
+              <button type="button" onclick="formatClubColor()" class="editor-btn p-1.5 px-2.5 bg-white hover:bg-pink-50 text-pink-600 rounded border border-slate-200 font-bold flex items-center gap-1" title="Klubová ružová farba písma">
+                <i class="fa-solid fa-droplet text-pink-500"></i> Ružová
+              </button>
+
+              <!-- Zvýraznený rámik / citácia -->
+              <button type="button" onclick="insertHighlightBox()" class="editor-btn p-1.5 px-2.5 bg-white hover:bg-pink-50 hover:text-pink-600 rounded border border-slate-200 flex items-center gap-1" title="Vložiť zvýraznený rámik / dôležitý oznam">
+                <i class="fa-solid fa-quote-left text-pink-500"></i> Rámik
+              </button>
+
+              <!-- Odkaz -->
+              <button type="button" onclick="insertArticleLink()" class="editor-btn p-1.5 px-2 bg-white hover:bg-pink-50 hover:text-pink-600 rounded border border-slate-200" title="Vložiť webový odkaz">
+                <i class="fa-solid fa-link"></i>
+              </button>
+
+              <!-- Vyčistiť formátovanie -->
+              <button type="button" onclick="formatDoc('removeFormat')" class="editor-btn p-1.5 px-2 bg-white hover:bg-red-50 hover:text-red-600 rounded border border-slate-200 text-slate-500 ml-auto" title="Odstrániť formátovanie z označeného textu">
+                <i class="fa-solid fa-eraser"></i>
+              </button>
+            </div>
+
+            <!-- Vizuálne editačné pole (contenteditable) -->
+            <div id="art-content-editor" contenteditable="true" data-placeholder="Sem píšte obsah článku. Text môžete označiť a formátovať: hrubé písmo, väčšie/menšie písmo, nadpisy, odrážky..." class="w-full bg-white border border-slate-300 rounded-b-lg p-4 min-h-[240px] max-h-[500px] overflow-y-auto text-sm text-slate-800 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 prose max-w-none"></div>
+
+            <!-- Skrytá textarea pre HTML kód (prepínateľná) -->
+            <textarea id="art-content" rows="10" placeholder="Sem môžete písať alebo vkladať priamo HTML kód článku..." class="hidden w-full bg-slate-900 text-slate-100 font-mono text-xs border border-slate-700 rounded-b-lg p-3 focus:outline-none"></textarea>
+
+            <p class="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-info text-pink-500"></i>
+              <span>Označte ľubovoľný text myšou a kliknite na tlačidlá v lište: <b>Hrubé písmo</b>, <b>Veľkosť písma / Nadpis</b>, <b>Väčšie / Menšie</b>, <b>Odrážky</b> či <b>Ružovú farbu</b>.</span>
+            </p>
           </div>
 
-          <button onclick="publishArticleFromAdmin()" class="btn-pink px-6 py-2.5 rounded-lg text-xs font-bold flex items-center gap-2">
-            <i class="fa-solid fa-plus"></i> Publikovať článok na web
-          </button>
+          <div class="flex items-center gap-3 pt-2">
+            <button id="btn-publish-art" onclick="publishArticleFromAdmin()" class="btn-pink px-6 py-2.5 rounded-lg text-xs font-bold flex items-center gap-2 cursor-pointer shadow-md">
+              <i id="btn-publish-art-icon" class="fa-solid fa-plus"></i> <span id="btn-publish-art-text">Publikovať článok na web</span>
+            </button>
+            <button id="btn-cancel-edit-art" onclick="cancelArticleEdit()" type="button" class="hidden px-4 py-2.5 rounded-lg text-xs font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition cursor-pointer">
+              <i class="fa-solid fa-xmark mr-1"></i> Zrušiť úpravu
+            </button>
+          </div>
         </div>
 
         <!-- Zoznam článkov -->
