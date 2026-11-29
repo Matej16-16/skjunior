@@ -81,6 +81,7 @@ function initAdminData() {
   renderAdminManagementList();
   renderAdminHistoryList();
   initImageUploaders();
+  initAdminArticleEditor();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -626,6 +627,145 @@ function deleteMatchFromAdmin(index) {
 // --------------------------------------------------------------
 // 5. AKTUALITY & ČLÁNKY
 // --------------------------------------------------------------
+// --------------------------------------------------------------
+// 5. SPRÁVA AKTUALÍT A ČLÁNKOV (S FORMÁTOVANÍM TEXTU)
+// --------------------------------------------------------------
+let currentArticleEditorMode = "visual";
+
+function initAdminArticleEditor() {
+  const editor = document.getElementById("art-content-editor");
+  const textarea = document.getElementById("art-content");
+  if (editor) {
+    editor.addEventListener("input", syncArticleEditorToTextarea);
+    editor.addEventListener("blur", syncArticleEditorToTextarea);
+  }
+  if (textarea) {
+    textarea.addEventListener("input", syncTextareaToArticleEditor);
+  }
+}
+
+function switchArticleEditorMode(mode) {
+  currentArticleEditorMode = mode;
+  const editor = document.getElementById("art-content-editor");
+  const textarea = document.getElementById("art-content");
+  const toolbar = document.getElementById("art-editor-toolbar");
+  const btnVisual = document.getElementById("btn-mode-visual");
+  const btnHtml = document.getElementById("btn-mode-html");
+
+  if (!editor || !textarea) return;
+
+  if (mode === "visual") {
+    editor.innerHTML = textarea.value;
+    editor.classList.remove("hidden");
+    textarea.classList.add("hidden");
+    if (toolbar) toolbar.classList.remove("opacity-50", "pointer-events-none");
+    if (btnVisual) btnVisual.className = "text-[11px] font-bold px-2.5 py-1 rounded bg-slate-900 text-white shadow-sm transition";
+    if (btnHtml) btnHtml.className = "text-[11px] font-bold px-2.5 py-1 rounded bg-transparent text-slate-600 hover:text-slate-900 transition";
+  } else {
+    textarea.value = editor.innerHTML;
+    editor.classList.add("hidden");
+    textarea.classList.remove("hidden");
+    if (toolbar) toolbar.classList.add("opacity-50", "pointer-events-none");
+    if (btnVisual) btnVisual.className = "text-[11px] font-bold px-2.5 py-1 rounded bg-transparent text-slate-600 hover:text-slate-900 transition";
+    if (btnHtml) btnHtml.className = "text-[11px] font-bold px-2.5 py-1 rounded bg-slate-900 text-white shadow-sm transition";
+  }
+}
+
+function syncArticleEditorToTextarea() {
+  const editor = document.getElementById("art-content-editor");
+  const textarea = document.getElementById("art-content");
+  if (editor && textarea) {
+    textarea.value = editor.innerHTML;
+  }
+}
+
+function syncTextareaToArticleEditor() {
+  const editor = document.getElementById("art-content-editor");
+  const textarea = document.getElementById("art-content");
+  if (editor && textarea) {
+    editor.innerHTML = textarea.value;
+  }
+}
+
+function formatDoc(cmd, val = null) {
+  const editor = document.getElementById("art-content-editor");
+  if (!editor) return;
+  if (currentArticleEditorMode !== "visual") switchArticleEditorMode("visual");
+  editor.focus();
+  document.execCommand(cmd, false, val);
+  syncArticleEditorToTextarea();
+}
+
+function formatFontSize(size) {
+  const editor = document.getElementById("art-content-editor");
+  if (!editor) return;
+  if (currentArticleEditorMode !== "visual") switchArticleEditorMode("visual");
+  editor.focus();
+
+  const selection = window.getSelection();
+  if (!selection.rangeCount || selection.isCollapsed) {
+    alert("Najprv označte myšou text v článku, ktorému chcete zmeniť veľkosť písma.");
+    return;
+  }
+
+  const range = selection.getRangeAt(0);
+  const selectedContent = range.extractContents();
+  const span = document.createElement("span");
+
+  if (size === "large") {
+    span.style.fontSize = "1.25rem";
+    span.style.fontWeight = "600";
+    span.style.color = "#0F172A";
+    span.className = "text-large";
+  } else if (size === "small") {
+    span.style.fontSize = "0.85rem";
+    span.style.color = "#64748B";
+    span.className = "text-small";
+  }
+
+  span.appendChild(selectedContent);
+  range.insertNode(span);
+  syncArticleEditorToTextarea();
+}
+
+function formatClubColor() {
+  const editor = document.getElementById("art-content-editor");
+  if (!editor) return;
+  if (currentArticleEditorMode !== "visual") switchArticleEditorMode("visual");
+  editor.focus();
+  document.execCommand("foreColor", false, "#FF3388");
+  syncArticleEditorToTextarea();
+}
+
+function insertHighlightBox() {
+  const editor = document.getElementById("art-content-editor");
+  if (!editor) return;
+  if (currentArticleEditorMode !== "visual") switchArticleEditorMode("visual");
+  editor.focus();
+
+  const selection = window.getSelection();
+  let text = "Sem napíšte dôležitý oznam, pokyn alebo citáciu...";
+  if (selection.rangeCount && !selection.isCollapsed) {
+    text = selection.toString();
+  }
+
+  const boxHtml = `<blockquote class="highlight-box" style="border-left: 4px solid #FF3388; background-color: #FFF5F9; padding: 12px 16px; margin: 12px 0; border-radius: 0 8px 8px 0; color: #1E293B; font-size: 0.95rem;"><strong>Dôležitý oznam:</strong> ${text}</blockquote><p><br></p>`;
+  document.execCommand("insertHTML", false, boxHtml);
+  syncArticleEditorToTextarea();
+}
+
+function insertArticleLink() {
+  const editor = document.getElementById("art-content-editor");
+  if (!editor) return;
+  if (currentArticleEditorMode !== "visual") switchArticleEditorMode("visual");
+  editor.focus();
+  const url = prompt("Zadajte URL adresu webového odkazu (napr. https://sportnet.sme.sk):", "https://");
+  if (url && url.trim() !== "" && url !== "https://") {
+    document.execCommand("createLink", false, url.trim());
+    syncArticleEditorToTextarea();
+  }
+}
+
 function renderAdminArticlesList() {
   const container = document.getElementById("admin-articles-list");
   if (!container) return;
@@ -648,49 +788,165 @@ function renderAdminArticlesList() {
           <h4 class="font-bold text-sm text-slate-900 truncate">${art.title}</h4>
         </div>
       </div>
-      <button onclick="deleteArticleFromAdmin(${idx})" class="text-slate-400 hover:text-red-600 p-2 shrink-0" title="Zmazať článok">
-        <i class="fa-solid fa-trash-can text-sm"></i>
-      </button>
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="editArticleFromAdmin(${idx})" class="text-slate-400 hover:text-pink-600 p-2 rounded-lg hover:bg-pink-50 transition" title="Upraviť článok">
+          <i class="fa-solid fa-pen-to-square text-sm"></i>
+        </button>
+        <button onclick="deleteArticleFromAdmin(${idx})" class="text-slate-400 hover:text-red-600 p-2 rounded-lg hover:bg-red-50 transition" title="Zmazať článok">
+          <i class="fa-solid fa-trash-can text-sm"></i>
+        </button>
+      </div>
     </div>
   `).join("");
 }
 
+function editArticleFromAdmin(idx) {
+  const art = currentData.articles[idx];
+  if (!art) return;
+
+  document.getElementById("art-edit-id").value = art.id || `art-${idx}`;
+  document.getElementById("art-title").value = art.title || "";
+  document.getElementById("art-category").value = art.category || "A-tím";
+  document.getElementById("art-author").value = art.author || "";
+  document.getElementById("art-image").value = art.image || "";
+  document.getElementById("art-excerpt").value = art.excerpt || art.summary || "";
+
+  let content = art.content || "";
+  if (content && !content.includes("<p>") && !content.includes("<div>")) {
+    content = `<p>${content.replace(/\n\n/g, "</p><p>").replace(/\n/g, "<br>")}</p>`;
+  }
+
+  const editor = document.getElementById("art-content-editor");
+  const textarea = document.getElementById("art-content");
+  if (editor) editor.innerHTML = content;
+  if (textarea) textarea.value = content;
+
+  if (art.image) {
+    const previewBox = document.getElementById("art-image-preview-box");
+    const previewImg = document.getElementById("art-image-preview-img");
+    const fileName = document.getElementById("art-image-file-name");
+    if (previewBox && previewImg) {
+      previewImg.src = art.image;
+      if (fileName) fileName.innerText = "Aktuálna fotka článku";
+      previewBox.classList.remove("hidden");
+    }
+  }
+
+  const formTitle = document.getElementById("art-form-title");
+  if (formTitle) formTitle.innerText = "Upraviť článok: " + art.title;
+  const badge = document.getElementById("art-form-badge");
+  if (badge) badge.classList.remove("hidden");
+  const btnText = document.getElementById("btn-publish-art-text");
+  if (btnText) btnText.innerText = "Uložiť zmeny v článku";
+  const btnIcon = document.getElementById("btn-publish-art-icon");
+  if (btnIcon) btnIcon.className = "fa-solid fa-floppy-disk";
+  const cancelBtn = document.getElementById("btn-cancel-edit-art");
+  if (cancelBtn) cancelBtn.classList.remove("hidden");
+
+  document.getElementById("art-form-title")?.scrollIntoView({ behavior: "smooth" });
+}
+
+function cancelArticleEdit() {
+  document.getElementById("art-edit-id").value = "";
+  document.getElementById("art-title").value = "";
+  document.getElementById("art-author").value = "";
+  document.getElementById("art-image").value = "";
+  document.getElementById("art-excerpt").value = "";
+
+  const editor = document.getElementById("art-content-editor");
+  const textarea = document.getElementById("art-content");
+  if (editor) editor.innerHTML = "";
+  if (textarea) textarea.value = "";
+
+  const formTitle = document.getElementById("art-form-title");
+  if (formTitle) formTitle.innerText = "Napísať a publikovať nový článok";
+  const badge = document.getElementById("art-form-badge");
+  if (badge) badge.classList.add("hidden");
+  const btnText = document.getElementById("btn-publish-art-text");
+  if (btnText) btnText.innerText = "Publikovať článok na web";
+  const btnIcon = document.getElementById("btn-publish-art-icon");
+  if (btnIcon) btnIcon.className = "fa-solid fa-plus";
+  const cancelBtn = document.getElementById("btn-cancel-edit-art");
+  if (cancelBtn) cancelBtn.classList.add("hidden");
+
+  clearArticleImageInput();
+}
+
 function publishArticleFromAdmin() {
+  const editId = document.getElementById("art-edit-id").value;
   const title = document.getElementById("art-title").value.trim();
   const category = document.getElementById("art-category").value;
   const author = document.getElementById("art-author").value.trim() || "Redakcia ŠK Junior";
   const image = document.getElementById("art-image").value.trim() || "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800";
   const excerpt = document.getElementById("art-excerpt").value.trim();
-  const content = document.getElementById("art-content").value.trim();
 
-  if (!title || !excerpt || !content) {
-    alert("Vyplňte prosím názov, úvod a obsah článku.");
+  const editor = document.getElementById("art-content-editor");
+  const textarea = document.getElementById("art-content");
+  let content = "";
+  if (currentArticleEditorMode === "visual" && editor) {
+    content = editor.innerHTML.trim();
+  } else if (textarea) {
+    content = textarea.value.trim();
+  }
+
+  const textCheck = content.replace(/<[^>]*>/g, "").trim();
+  if (!title || !excerpt || !textCheck) {
+    alert("Vyplňte prosím názov, úvod (perex) a obsah článku.");
     return;
   }
 
-  const newArticle = {
-    id: "art-" + Date.now(),
-    title,
-    slug: title.toLowerCase().replace(/[^a-z0-9]/g, "-"),
-    category,
-    date: new Date().toISOString().split("T")[0],
-    author,
-    image,
-    excerpt,
-    content: `<p>${content.replace(/\n\n/g, "</p><p>").replace(/\n/g, "<br>")}</p>`
-  };
+  if (!content.includes("<p>") && !content.includes("<div>") && !content.includes("<h2>") && !content.includes("<h3>")) {
+    content = `<p>${content.replace(/\n\n/g, "</p><p>").replace(/\n/g, "<br>")}</p>`;
+  }
 
   if (!currentData.articles) currentData.articles = [];
-  currentData.articles.unshift(newArticle);
+
+  if (editId) {
+    const existingIdx = currentData.articles.findIndex(a => a.id === editId || `art-${currentData.articles.indexOf(a)}` === editId);
+    if (existingIdx !== -1) {
+      currentData.articles[existingIdx] = {
+        ...currentData.articles[existingIdx],
+        title,
+        category,
+        author,
+        image,
+        excerpt,
+        content
+      };
+      alert("Zmeny v článku boli úspešne uložené!\n\nTip: Pre trvalé nasadenie na GitHub stiahnite aktualizovaný súbor data.js v hornej lište administrácie.");
+    } else {
+      currentData.articles.unshift({
+        id: "art-" + Date.now(),
+        title,
+        slug: title.toLowerCase().replace(/[^a-z0-9]/g, "-"),
+        category,
+        date: new Date().toISOString().split("T")[0],
+        author,
+        image,
+        excerpt,
+        content
+      });
+      alert("Článok bol úspešne publikovaný na webe!\n\nTip: Pre trvalé nasadenie na GitHub stiahnite aktualizovaný súbor data.js v hornej lište administrácie.");
+    }
+  } else {
+    const newArticle = {
+      id: "art-" + Date.now(),
+      title,
+      slug: title.toLowerCase().replace(/[^a-z0-9]/g, "-"),
+      category,
+      date: new Date().toISOString().split("T")[0],
+      author,
+      image,
+      excerpt,
+      content
+    };
+    currentData.articles.unshift(newArticle);
+    alert("Článok bol úspešne publikovaný a je okamžite viditeľný na webe!\n\nTip: Pre trvalé nasadenie na GitHub stiahnite aktualizovaný súbor data.js v hornej lište administrácie.");
+  }
 
   saveClubData(currentData);
   renderAdminArticlesList();
-
-  document.getElementById("art-title").value = "";
-  document.getElementById("art-excerpt").value = "";
-  document.getElementById("art-content").value = "";
-  clearArticleImageInput();
-  alert("Článok bol úspešne publikovaný a je okamžite viditeľný na webe!");
+  cancelArticleEdit();
 }
 
 function deleteArticleFromAdmin(index) {

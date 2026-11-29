@@ -703,7 +703,7 @@ function renderArticles(searchQuery = "") {
               ${art.title}
             </h3>
             <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed mb-4">
-              ${art.summary || art.excerpt || art.content || ''}
+              ${art.summary || art.excerpt || (art.content ? art.content.replace(/<[^>]*>/g, ' ').trim() : '')}
             </p>
           </div>
         </div>
@@ -744,7 +744,7 @@ function openArticleModal(articleId) {
         ${art.title}
       </h2>
       <div class="prose max-w-none text-slate-700 space-y-4 leading-relaxed border-t border-slate-100 pt-5 text-sm">
-        ${art.content}
+        ${art.content ? (art.content.includes('<') ? art.content : `<p>${art.content.replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>')}</p>`) : ''}
       </div>
     </div>
   `;
