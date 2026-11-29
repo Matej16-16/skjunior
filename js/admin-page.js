@@ -118,6 +118,7 @@ function setupImageUploader(fileInputId, textInputId, previewBoxId, previewImgId
       if (previewImg) previewImg.src = dataUrl;
       if (fileNameSpan) fileNameSpan.textContent = file.name;
       if (previewBox) previewBox.classList.remove("hidden");
+      if (textInputId === "art-image") updateArticleImagePreviewFit();
     };
     reader.readAsDataURL(file);
   });
@@ -131,6 +132,7 @@ function setupImageUploader(fileInputId, textInputId, previewBoxId, previewImgId
     } else if (!val) {
       if (previewBox) previewBox.classList.add("hidden");
     }
+    if (textInputId === "art-image") updateArticleImagePreviewFit();
   });
 }
 
@@ -150,8 +152,45 @@ function clearPartnerLogoInput() {
   clearImageUploader("part-logo-file", "part-logo", "part-logo-preview-box", "part-logo-preview-img");
 }
 
+function updateArticleImagePreviewFit() {
+  const textInput = document.getElementById("art-image");
+  const fitSelect = document.getElementById("art-image-fit");
+  const livePreview = document.getElementById("art-image-live-preview");
+  const livePreviewBg = document.getElementById("art-image-live-preview-bg");
+  const badge = document.getElementById("art-image-fit-badge");
+
+  if (!livePreview) return;
+
+  const imgSrc = (textInput && textInput.value.trim()) ? textInput.value.trim() : "SK_Junior_logo.jpg";
+  const fit = fitSelect ? fitSelect.value : "contain";
+
+  livePreview.src = imgSrc;
+  if (livePreviewBg) {
+    livePreviewBg.style.backgroundImage = `url('${imgSrc}')`;
+  }
+
+  livePreview.className = "relative z-10 w-full h-full mx-auto transition-all duration-200";
+
+  if (fit === "contain") {
+    livePreview.classList.add("object-contain");
+    if (badge) badge.innerText = "Náhľad: Celá fotka bez orezania (Celá tvár)";
+  } else if (fit === "top") {
+    livePreview.classList.add("object-cover", "object-top");
+    if (badge) badge.innerText = "Náhľad: Zamerané na tvár / Vrch fotky";
+  } else if (fit === "bottom") {
+    livePreview.classList.add("object-cover", "object-bottom");
+    if (badge) badge.innerText = "Náhľad: Zamerané na spodok";
+  } else {
+    livePreview.classList.add("object-cover", "object-center");
+    if (badge) badge.innerText = "Náhľad: Stred fotky";
+  }
+}
+
 function clearArticleImageInput() {
   clearImageUploader("art-image-file", "art-image", "art-image-preview-box", "art-image-preview-img");
+  const fitSelect = document.getElementById("art-image-fit");
+  if (fitSelect) fitSelect.value = "contain";
+  updateArticleImagePreviewFit();
 }
 
 function clearGalleryImageInput() {
@@ -835,6 +874,12 @@ function editArticleFromAdmin(idx) {
     }
   }
 
+  const fitSelect = document.getElementById("art-image-fit");
+  if (fitSelect) {
+    fitSelect.value = art.imageFit || "contain";
+  }
+  updateArticleImagePreviewFit();
+
   const formTitle = document.getElementById("art-form-title");
   if (formTitle) formTitle.innerText = "Upraviť článok: " + art.title;
   const badge = document.getElementById("art-form-badge");
@@ -882,6 +927,7 @@ function publishArticleFromAdmin() {
   const author = document.getElementById("art-author").value.trim() || "Redakcia ŠK Junior";
   const image = document.getElementById("art-image").value.trim() || "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800";
   const excerpt = document.getElementById("art-excerpt").value.trim();
+  const imageFit = document.getElementById("art-image-fit") ? document.getElementById("art-image-fit").value : "contain";
 
   const editor = document.getElementById("art-content-editor");
   const textarea = document.getElementById("art-content");
@@ -913,6 +959,7 @@ function publishArticleFromAdmin() {
         category,
         author,
         image,
+        imageFit: imageFit || "contain",
         excerpt,
         content
       };
@@ -926,6 +973,7 @@ function publishArticleFromAdmin() {
         date: new Date().toISOString().split("T")[0],
         author,
         image,
+        imageFit: imageFit || "contain",
         excerpt,
         content
       });
@@ -940,6 +988,7 @@ function publishArticleFromAdmin() {
       date: new Date().toISOString().split("T")[0],
       author,
       image,
+      imageFit: imageFit || "contain",
       excerpt,
       content
     };

@@ -563,7 +563,7 @@ function initHomeNewsMagazine() {
   container.innerHTML = `
     <div class="lg:col-span-7">
       <div class="news-hero-card h-full min-h-[380px] lg:min-h-[460px] flex flex-col justify-end p-6 sm:p-8 relative group cursor-pointer" onclick="openArticlePage('${heroArt.id}')">
-        <img src="${heroArt.image}" alt="${heroArt.title}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-60" onerror="this.onerror=null; this.src='SK_Junior_logo.jpg'">
+        <img src="${heroArt.image}" alt="${heroArt.title}" class="absolute inset-0 w-full h-full ${heroArt.imageFit === 'contain' ? 'object-contain bg-slate-950' : (heroArt.imageFit === 'top' ? 'object-cover object-top' : 'object-cover')} group-hover:scale-105 transition-transform duration-700 opacity-60" onerror="this.onerror=null; this.src='SK_Junior_logo.jpg'">
         <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
         
         <div class="relative z-10">
@@ -594,7 +594,7 @@ function initHomeNewsMagazine() {
         return `
           <div class="news-card-white p-4 flex gap-4 cursor-pointer group" onclick="openArticlePage('${art.id}')">
             <div class="w-28 sm:w-36 h-24 rounded-lg overflow-hidden shrink-0 bg-slate-900">
-              <img src="${art.image}" alt="${art.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='SK_Junior_logo.jpg'">
+              <img src="${art.image}" alt="${art.title}" class="w-full h-full ${art.imageFit === 'contain' ? 'object-contain bg-slate-950' : (art.imageFit === 'top' ? 'object-cover object-top' : 'object-cover')} group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='SK_Junior_logo.jpg'">
             </div>
             <div class="flex flex-col justify-between min-w-0">
               <div>
@@ -692,7 +692,7 @@ function renderArticles(searchQuery = "") {
       <article class="news-card-white overflow-hidden flex flex-col justify-between group cursor-pointer" onclick="openArticlePage('${art.id}')">
         <div>
           <div class="relative h-48 overflow-hidden bg-slate-900">
-            <img src="${art.image}" alt="${art.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='SK_Junior_logo.jpg'">
+            <img src="${art.image}" alt="${art.title}" class="w-full h-full ${art.imageFit === 'contain' ? 'object-contain bg-slate-950 p-1' : (art.imageFit === 'top' ? 'object-cover object-top' : 'object-cover')} group-hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='SK_Junior_logo.jpg'">
             <span class="absolute top-3 left-3 bg-[#FF3388] text-white text-[11px] font-bold px-2.5 py-1 rounded shadow">
               ${art.category}
             </span>
