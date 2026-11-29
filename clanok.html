@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="sk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Článok | ŠK Junior Ivanka pri Nitre</title>
+  <meta id="meta-description" name="description" content="Oficiálna správa futbalového klubu ŠK Junior Ivanka pri Nitre.">
+  <link rel="icon" type="image/jpeg" href="SK_Junior_logo.jpg">
+
+  <!-- Open Graph / Facebook / WhatsApp zdieľanie -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ŠK Junior Ivanka pri Nitre">
+  <meta id="og-title" property="og:title" content="ŠK Junior Ivanka pri Nitre">
+  <meta id="og-description" property="og:description" content="Oficiálna správa futbalového klubu ŠK Junior Ivanka pri Nitre.">
+  <meta id="og-image" property="og:image" content="SK_Junior_logo.jpg">
+  <meta id="og-url" property="og:url" content="https://skjuniorivanka.sk/clanok.html">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Ikony -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Písma -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Teko:wght@600;700&display=swap">
+
+  <!-- Vlastný štýl v štýle FC Nitra -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-[#F4F6F9] text-slate-800 min-h-screen flex flex-col antialiased selection:bg-[#FF3388] selection:text-white">
+
+  <!-- ============================================================== -->
+  <!-- 1. HORNÁ LIŠTA (TOP BAR)                                       -->
+  <!-- ============================================================== -->
+  <div class="fcn-topbar py-2 px-4 sm:px-6 lg:px-8 hidden md:block">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <span class="flex items-center gap-1.5 text-slate-400">
+          <i class="fa-solid fa-location-dot text-pink-500"></i> <span id="topbar-address">Futbalový areál ŠK Junior, Novozámocká, Ivanka pri Nitre</span>
+        </span>
+        <a id="topbar-phone-link" href="tel:+421910907795" class="flex items-center gap-1.5 text-slate-400 hover:text-white transition">
+          <i class="fa-solid fa-phone text-pink-500"></i> <span id="topbar-phone">+421 910 907 795</span>
+        </a>
+        <a id="topbar-email-link" href="mailto:skjuniorivanka@gmail.com" class="flex items-center gap-1.5 text-slate-400 hover:text-white transition">
+          <i class="fa-solid fa-envelope text-pink-500"></i> <span id="topbar-email">skjuniorivanka@gmail.com</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a href="https://sportnet.sme.sk/futbalnet/k/sk-junior-ivanka-pri-nitre/" target="_blank" rel="noopener noreferrer" class="text-xs hover:text-white transition-colors flex items-center gap-1 text-slate-400 font-semibold">
+          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Futbalnet Profil
+        </a>
+        <a href="admin.html" class="text-xs font-bold text-pink-400 hover:text-pink-300 flex items-center gap-1 bg-slate-800 px-2 py-0.5 rounded border border-slate-700">
+          <i class="fa-solid fa-sliders text-[10px]"></i> Administrácia
+        </a>
+        <div class="flex items-center gap-2 pl-2 border-l border-slate-700">
+          <a href="https://www.facebook.com/people/%C5%A0K-Junior-Ivanka-pri-Nitre/100063708424617/#" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-pink-400"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+          <a href="https://www.instagram.com/skjunior_ivanka/" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-pink-400"><i class="fa-brands fa-instagram text-xs"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- 2. HLAVNÉ MENU (HEADER V ŠTÝLE FC NITRA)                      -->
+  <!-- ============================================================== -->
+  <header class="sticky top-0 z-40 fcn-header shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo a Názov -->
+        <a href="index.html#uvod" class="flex items-center gap-3.5 group !p-0">
+          <img src="SK_Junior_logo.jpg" alt="Logo ŠK Junior" class="h-14 w-14 object-contain rounded-lg p-0.5 bg-white shadow-md">
+          <div class="text-left">
+            <span class="font-heading text-3xl font-black tracking-wider text-white block leading-none group-hover:text-pink-400 transition-colors">
+              ŠK JUNIOR
+            </span>
+            <span class="text-[10px] uppercase font-bold tracking-widest text-pink-400 block mt-0.5">
+              Futbalový klub
+            </span>
+          </div>
+        </a>
+
+        <!-- Hlavná Navigácia -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <a href="index.html#uvod" class="fcn-nav-link">Úvod</a>
+          <a href="index.html#aktuality" class="fcn-nav-link active">Aktuality</a>
+          <a href="index.html#timy" class="fcn-nav-link">Tímy</a>
+          <a href="index.html#galeria" class="fcn-nav-link">Galéria</a>
+          <a href="index.html#oklube" class="fcn-nav-link">O klube</a>
+
+          <!-- Sociálne siete v lište -->
+          <div class="flex items-center gap-1.5 pl-3 ml-1 border-l border-slate-700/80">
+            <a href="https://www.facebook.com/people/%C5%A0K-Junior-Ivanka-pri-Nitre/100063708424617/#" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-slate-800/90 hover:bg-[#FF3388] text-slate-300 hover:text-white flex items-center justify-center transition border border-slate-700/60 shadow-sm" title="Facebook ŠK Junior">
+              <i class="fa-brands fa-facebook-f text-xs"></i>
+            </a>
+            <a href="https://www.instagram.com/skjunior_ivanka/" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-slate-800/90 hover:bg-[#FF3388] text-slate-300 hover:text-white flex items-center justify-center transition border border-slate-700/60 shadow-sm" title="Instagram ŠK Junior">
+              <i class="fa-brands fa-instagram text-xs"></i>
+            </a>
+          </div>
+        </nav>
+
+        <!-- Pravý roh: Späť na web a mobilné menu -->
+        <div class="flex items-center gap-3">
+          <a href="index.html#aktuality" class="hidden sm:inline-flex items-center gap-2 btn-fcn-primary px-4 py-2 text-xs font-bold rounded-lg">
+            <i class="fa-solid fa-arrow-left"></i> Všetky aktuality
+          </a>
+
+          <!-- Mobilné menu tlačidlo -->
+          <button id="mobile-menu-toggle" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-lg bg-slate-800 text-white hover:text-pink-400">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobilné menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#070D18] border-b border-slate-800 px-4 pt-3 pb-6 space-y-2">
+      <a href="index.html#uvod" class="fcn-nav-link block py-2">Úvod</a>
+      <a href="index.html#aktuality" class="fcn-nav-link block py-2 active">Aktuality</a>
+      <a href="index.html#timy" class="fcn-nav-link block py-2">Tímy (A-tím & Mládež)</a>
+      <a href="index.html#galeria" class="fcn-nav-link block py-2">Galéria</a>
+      <a href="index.html#oklube" class="fcn-nav-link block py-2">O klube</a>
+      <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between">
+        <span class="text-xs text-slate-400 font-semibold">Sledujte ŠK Junior:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://www.facebook.com/people/%C5%A0K-Junior-Ivanka-pri-Nitre/100063708424617/#" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-slate-800 text-pink-400 hover:bg-[#FF3388] hover:text-white flex items-center justify-center transition border border-slate-700">
+            <i class="fa-brands fa-facebook-f text-xs"></i>
+          </a>
+          <a href="https://www.instagram.com/skjunior_ivanka/" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-slate-800 text-pink-400 hover:bg-[#FF3388] hover:text-white flex items-center justify-center transition border border-slate-700">
+            <i class="fa-brands fa-instagram text-xs"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================== -->
+  <!-- 3. HLAVNÝ OBSAH ČLÁNKU                                          -->
+  <!-- ============================================================== -->
+  <main class="flex-grow py-8 sm:py-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Navigačné tlačidlo Späť & Drobky (Breadcrumbs) -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200">
+        <a href="index.html#aktuality" class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-pink-600 bg-white hover:bg-pink-50 border border-slate-200 hover:border-pink-300 px-3.5 py-2 rounded-xl transition shadow-sm w-fit">
+          <i class="fa-solid fa-arrow-left text-pink-500"></i> Späť na všetky aktuality
+        </a>
+        <div class="flex items-center gap-1.5 text-xs text-slate-400">
+          <a href="index.html#uvod" class="hover:text-pink-600">Úvod</a>
+          <span>/</span>
+          <a href="index.html#aktuality" class="hover:text-pink-600">Aktuality</a>
+          <span>/</span>
+          <span id="breadcrumb-category" class="text-pink-600 font-semibold truncate max-w-[140px]">Klub</span>
+        </div>
+      </div>
+
+      <!-- Karta samotného článku -->
+      <article class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+        
+        <!-- 1. HLAVIČKA ČLÁNKU -->
+        <div class="p-6 sm:p-8 md:p-10 pb-6 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <span id="article-category" class="bg-pink-600 text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-lg shadow-sm">
+              Aktualita
+            </span>
+            <span class="text-xs text-slate-400 font-medium flex items-center gap-1">
+              <i class="fa-regular fa-calendar text-pink-500"></i> <span id="article-date">Dátum</span>
+            </span>
+            <span class="text-xs text-slate-400 font-medium flex items-center gap-1">
+              <i class="fa-solid fa-pen-nib text-pink-500"></i> <span id="article-author">Redakcia ŠK Junior</span>
+            </span>
+          </div>
+
+          <h1 id="article-title" class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-black text-slate-900 leading-tight mb-4">
+            Načítavam článok...
+          </h1>
+
+          <!-- Krátky úvod (perex) -->
+          <div id="article-excerpt" class="text-base sm:text-lg text-slate-600 font-medium leading-relaxed border-l-4 border-pink-500 pl-4 py-1 bg-pink-50/40 rounded-r-xl">
+            <!-- Perex JS -->
+          </div>
+        </div>
+
+        <!-- 2. TITULNÁ FOTOGRAFIA ČLÁNKU (VŽDY ZACHOVANÁ NA VRCHU) -->
+        <div class="w-full bg-slate-900 overflow-hidden relative">
+          <img id="article-image" src="SK_Junior_logo.jpg" alt="Titulná fotka článku" class="w-full h-auto max-h-[520px] object-cover sm:object-center mx-auto" onerror="this.onerror=null; this.src='SK_Junior_logo.jpg'">
+        </div>
+
+        <!-- 3. KOMPLETNÝ FORMÁTOVANÝ OBSAH ČLÁNKU -->
+        <div class="p-6 sm:p-8 md:p-10">
+          <div id="article-content" class="prose max-w-none text-slate-700 leading-relaxed text-base sm:text-lg">
+            <!-- Formátovaný obsah vložený z JS -->
+          </div>
+
+          <!-- 4. ZDIEĽANIE ČLÁNKU NA SOCIÁLNE SIETE -->
+          <div class="mt-12 pt-8 border-t border-slate-200 bg-slate-50/60 -mx-6 sm:-mx-8 md:-mx-10 -mb-6 sm:-mb-8 md:-mb-10 p-6 sm:p-8 md:p-10 rounded-b-3xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-700 block mb-1">
+                  <i class="fa-solid fa-share-nodes text-pink-600 mr-1.5"></i> Zdieľať tento článok
+                </span>
+                <p class="text-xs text-slate-500">Zdieľajte novinku na sociálnych sieťach alebo pošlite priamy odkaz rodičom a fanúšikom.</p>
+              </div>
+
+              <!-- Tlačidlá na zdieľanie -->
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="shareArticleFacebook()" class="bg-[#1877F2] hover:bg-[#166fe5] text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-sm transition hover:shadow cursor-pointer">
+                  <i class="fa-brands fa-facebook-f"></i> <span>Facebook</span>
+                </button>
+                <button onclick="shareArticleWhatsApp()" class="bg-[#25D366] hover:bg-[#20ba5a] text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-sm transition hover:shadow cursor-pointer">
+                  <i class="fa-brands fa-whatsapp text-sm"></i> <span>WhatsApp</span>
+                </button>
+                <button onclick="copyArticleLink()" id="btn-copy-link" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-sm transition hover:shadow cursor-pointer">
+                  <i class="fa-solid fa-link"></i> <span>Kopírovať odkaz</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Potvrdenie skopírovania -->
+            <div id="copy-link-feedback" class="hidden mt-3 p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-700 font-semibold flex items-center gap-2">
+              <i class="fa-solid fa-circle-check text-emerald-600"></i>
+              <span>Odkaz na tento článok bol úspešne skopírovaný! Môžete ho vložiť na sociálne siete (Facebook, Instagram, WhatsApp).</span>
+            </div>
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- 5. ĎALŠIE ODPORÚČANÉ AKTUALITY -->
+      <section class="mt-14">
+        <div class="flex items-center justify-between pb-4 border-b border-slate-300 mb-6">
+          <h2 class="text-2xl sm:text-3xl font-heading font-black text-slate-900">
+            Ďalšie správy z klubu
+          </h2>
+          <a href="index.html#aktuality" class="text-xs font-bold text-pink-600 hover:text-pink-700 flex items-center gap-1">
+            Všetky články <i class="fa-solid fa-angle-right text-[10px]"></i>
+          </a>
+        </div>
+
+        <div id="other-articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- JS vygeneruje 3 ďalšie články -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ============================================================== -->
+  <!-- 4. PÄTIČKA (FOOTER)                                            -->
+  <!-- ============================================================== -->
+  <footer class="bg-[#050B14] text-white pt-14 pb-10 border-t-4 border-pink-600 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <img src="SK_Junior_logo.jpg" alt="Logo ŠK Junior" class="h-10 w-10 object-contain rounded p-0.5 bg-white">
+            <span class="font-heading text-2xl font-black text-white">ŠK JUNIOR</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed mb-4">
+            Oficiálny futbalový klub Ivanka pri Nitre. Výchova mladých talentov a rozvoj športu v obci.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="https://www.facebook.com/people/%C5%A0K-Junior-Ivanka-pri-Nitre/100063708424617/#" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 hover:text-pink-400 hover:bg-slate-700 transition">
+              <i class="fa-brands fa-facebook-f text-xs"></i>
+            </a>
+            <a href="https://www.instagram.com/skjunior_ivanka/" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 hover:text-pink-400 hover:bg-slate-700 transition">
+              <i class="fa-brands fa-instagram text-xs"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-pink-400 mb-4">Rýchle odkazy</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="index.html#uvod" class="hover:text-white transition">Úvodná stránka</a></li>
+            <li><a href="index.html#aktuality" class="hover:text-white transition">Všetky aktuality</a></li>
+            <li><a href="index.html#timy" class="hover:text-white transition">Tímy a súpisky</a></li>
+            <li><a href="index.html#galeria" class="hover:text-white transition">Fotogaléria</a></li>
+            <li><a href="index.html#oklube" class="hover:text-white transition">Vedenie a kontakty</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-pink-400 mb-4">Tímy klubu</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="index.html#timy" class="hover:text-white transition">A-tím (Muži)</a></li>
+            <li><a href="index.html#timy" class="hover:text-white transition">Starší dorast U19</a></li>
+            <li><a href="index.html#timy" class="hover:text-white transition">Starší žiaci U15</a></li>
+            <li><a href="index.html#timy" class="hover:text-white transition">Mladší žiaci U13</a></li>
+            <li><a href="index.html#timy" class="hover:text-white transition">Prípravka U11</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-pink-400 mb-4">Kontakt</h4>
+          <p class="text-xs text-slate-400 mb-1">Futbalový areál ŠK Junior, Novozámocká, Ivanka pri Nitre</p>
+          <p class="text-xs text-pink-400 font-bold mb-1"><a href="tel:+421910907795" class="hover:text-pink-300">+421 910 907 795</a></p>
+          <p class="text-xs text-slate-300"><a href="mailto:skjuniorivanka@gmail.com" class="hover:text-pink-300">skjuniorivanka@gmail.com</a></p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 ŠK Junior Ivanka pri Nitre. Všetky práva vyhradené.</p>
+        <p>V štýle modernej futbalovej prezentácie klubu.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- DÁTA KLUBU A SKRIPT PODSTRÁNKY ČLÁNKU -->
+  <script src="js/data.js"></script>
+  <script>
+    let currentArticle = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Zabezpečíme načítanie zhora na mobile aj desktope
+      window.scrollTo(0, 0);
+
+      loadArticlePage();
+    });
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      if (menu) menu.classList.toggle("hidden");
+    }
+
+    function loadArticlePage() {
+      const clubData = typeof getClubData === "function" ? getClubData() : (typeof CLUB_DATA !== "undefined" ? CLUB_DATA : {});
+      const articles = clubData.articles || [];
+
+      // Získame ID alebo slug z URL parametra: clanok.html?id=art-01
+      const params = new URLSearchParams(window.location.search);
+      const articleId = params.get("id") || params.get("slug") || window.location.hash.replace("#", "");
+
+      if (articles.length === 0) {
+        document.getElementById("article-title").innerText = "Žiadne články neboli nájdené";
+        document.getElementById("article-content").innerHTML = "<p>V databáze klubu sa momentálne nenachádzajú žiadne publikované správy.</p>";
+        return;
+      }
+
+      currentArticle = articles.find(a => a.id === articleId || a.slug === articleId);
+
+      // Ak sa nenašiel konkrétny článok podľa ID, zobrazíme najnovší
+      if (!currentArticle) {
+        currentArticle = articles[0];
+      }
+
+      // Aktualizácia názvu stránky a SEO/OpenGraph metadát
+      document.title = `${currentArticle.title} | ŠK Junior Ivanka pri Nitre`;
+      const metaDesc = document.getElementById("meta-description");
+      if (metaDesc) metaDesc.content = currentArticle.excerpt || currentArticle.summary || currentArticle.title;
+      
+      const ogTitle = document.getElementById("og-title");
+      if (ogTitle) ogTitle.content = currentArticle.title;
+      const ogDesc = document.getElementById("og-description");
+      if (ogDesc) ogDesc.content = currentArticle.excerpt || currentArticle.summary || "";
+      const ogImg = document.getElementById("og-image");
+      if (ogImg && currentArticle.image) ogImg.content = currentArticle.image;
+      const ogUrl = document.getElementById("og-url");
+      if (ogUrl) ogUrl.content = window.location.href;
+
+      // 1. Kategória a drobky
+      const categoryEl = document.getElementById("article-category");
+      if (categoryEl) categoryEl.innerText = currentArticle.category || "Klub";
+      const breadCategory = document.getElementById("breadcrumb-category");
+      if (breadCategory) breadCategory.innerText = currentArticle.category || "Klub";
+
+      // 2. Dátum a autor
+      const dateEl = document.getElementById("article-date");
+      if (dateEl) {
+        const rawDate = currentArticle.date;
+        if (rawDate && typeof rawDate === "string" && rawDate.includes("-")) {
+          dateEl.innerText = new Date(rawDate).toLocaleDateString("sk-SK", { day: "numeric", month: "long", year: "numeric" });
+        } else {
+          dateEl.innerText = rawDate || "";
+        }
+      }
+
+      const authorEl = document.getElementById("article-author");
+      if (authorEl) authorEl.innerText = currentArticle.author || "Redakcia ŠK Junior";
+
+      // 3. Titulok a perex
+      document.getElementById("article-title").innerText = currentArticle.title;
+      
+      const excerptEl = document.getElementById("article-excerpt");
+      if (currentArticle.excerpt || currentArticle.summary) {
+        excerptEl.innerText = currentArticle.excerpt || currentArticle.summary;
+        excerptEl.classList.remove("hidden");
+      } else {
+        excerptEl.classList.add("hidden");
+      }
+
+      // 4. Titulná fotka (VŽDY ZACHOVANÁ NA VRCHU)
+      const imgEl = document.getElementById("article-image");
+      if (imgEl) {
+        imgEl.src = currentArticle.image || "SK_Junior_logo.jpg";
+        imgEl.alt = currentArticle.title;
+      }
+
+      // 5. Celý obsah článku
+      const contentEl = document.getElementById("article-content");
+      let fullContent = currentArticle.content || "";
+      if (fullContent && !fullContent.includes("<p>") && !fullContent.includes("<div>") && !fullContent.includes("<h2>")) {
+        fullContent = `<p>${fullContent.replace(/\n\n/g, "</p><p>").replace(/\n/g, "<br>")}</p>`;
+      }
+      contentEl.innerHTML = fullContent;
+
+      // 6. Odporúčané ďalšie články
+      renderOtherArticles(articles, currentArticle.id);
+    }
+
+    function renderOtherArticles(articles, currentId) {
+      const container = document.getElementById("other-articles-grid");
+      if (!container) return;
+
+      const otherArticles = articles.filter(a => a.id !== currentId).slice(0, 3);
+      if (otherArticles.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 col-span-3">Zatiaľ nie sú ďalšie správy.</p>`;
+        return;
+      }
+
+      container.innerHTML = otherArticles.map(art => `
+        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between group">
+          <div>
+            <div class="relative h-44 overflow-hidden bg-slate-900">
+              <img src="${art.image}" alt="${art.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='SK_Junior_logo.jpg'">
+              <span class="absolute top-3 left-3 bg-[#FF3388] text-white text-[10px] font-bold px-2.5 py-1 rounded shadow">
+                ${art.category}
+              </span>
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] text-slate-400 block mb-1.5"><i class="fa-regular fa-calendar mr-1"></i> ${art.date || ''}</span>
+              <h3 class="font-bold text-base text-slate-900 group-hover:text-[#FF3388] transition line-clamp-2 mb-2 leading-snug">
+                <a href="clanok.html?id=${encodeURIComponent(art.id)}">${art.title}</a>
+              </h3>
+              <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                ${art.excerpt || art.summary || ''}
+              </p>
+            </div>
+          </div>
+          <div class="p-5 pt-0">
+            <a href="clanok.html?id=${encodeURIComponent(art.id)}" class="inline-flex items-center gap-1.5 text-xs font-bold text-pink-600 hover:text-pink-700">
+              Čítať celý článok <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Funkcie na zdieľanie na sociálne siete
+    function shareArticleFacebook() {
+      const url = encodeURIComponent(window.location.href);
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, "_blank", "width=600,height=500");
+    }
+
+    function shareArticleWhatsApp() {
+      const title = currentArticle ? currentArticle.title : document.title;
+      const url = window.location.href;
+      const text = encodeURIComponent(`${title}\n\nPrečítajte si na webe ŠK Junior:\n${url}`);
+      window.open(`https://api.whatsapp.com/send?text=${text}`, "_blank");
+    }
+
+    function copyArticleLink() {
+      const url = window.location.href;
+      navigator.clipboard.writeText(url).then(() => {
+        const feedback = document.getElementById("copy-link-feedback");
+        if (feedback) {
+          feedback.classList.remove("hidden");
+          setTimeout(() => {
+            feedback.classList.add("hidden");
+          }, 6000);
+        }
+      }).catch(() => {
+        prompt("Skopírujte si priamy odkaz na článok:", url);
+      });
+    }
+  </script>
+</body>
+</html>
