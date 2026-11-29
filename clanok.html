@@ -184,8 +184,15 @@
         </div>
 
         <!-- 2. TITULNÁ FOTOGRAFIA ČLÁNKU (VŽDY ZACHOVANÁ NA VRCHU) -->
-        <div class="w-full bg-slate-900 overflow-hidden relative">
-          <img id="article-image" src="SK_Junior_logo.jpg" alt="Titulná fotka článku" class="w-full h-auto max-h-[520px] object-cover sm:object-center mx-auto" onerror="this.onerror=null; this.src='SK_Junior_logo.jpg'">
+        <div id="article-image-container" class="w-full bg-[#070D18] overflow-hidden relative min-h-[260px] max-h-[640px] flex items-center justify-center border-y border-slate-800">
+          <div id="article-image-blur-bg" class="absolute inset-0 bg-cover bg-center filter blur-xl opacity-35 scale-110 pointer-events-none"></div>
+          <img id="article-image" src="SK_Junior_logo.jpg" alt="Titulná fotka článku" class="relative z-10 w-full h-auto max-h-[620px] object-contain mx-auto shadow-2xl transition-all duration-300" onerror="this.onerror=null; this.src='SK_Junior_logo.jpg'">
+          
+          <!-- Rýchly prepínač zobrazenia priamo v článku -->
+          <button onclick="toggleArticleImageFitMode()" class="absolute bottom-3 right-3 z-20 bg-black/75 hover:bg-[#FF3388] text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow-md transition flex items-center gap-1.5 cursor-pointer backdrop-blur-sm" title="Kliknite pre zmenu zobrazenia / orezania fotky">
+            <i class="fa-solid fa-arrows-up-down text-pink-400"></i>
+            <span id="btn-toggle-fit-text">Celá fotka (bez orezu)</span>
+          </button>
         </div>
 
         <!-- 3. KOMPLETNÝ FORMÁTOVANÝ OBSAH ČLÁNKU -->
@@ -395,12 +402,13 @@
         excerptEl.classList.add("hidden");
       }
 
-      // 4. Titulná fotka (VŽDY ZACHOVANÁ NA VRCHU)
+      // 4. Titulná fotka (VŽDY ZACHOVANÁ NA VRCHU, BEZ OREZANIA TVÁRE)
       const imgEl = document.getElementById("article-image");
       if (imgEl) {
         imgEl.src = currentArticle.image || "SK_Junior_logo.jpg";
         imgEl.alt = currentArticle.title;
       }
+      applyArticleImageFit(currentArticle.imageFit || "contain");
 
       // 5. Celý obsah článku
       const contentEl = document.getElementById("article-content");
@@ -412,6 +420,42 @@
 
       // 6. Odporúčané ďalšie články
       renderOtherArticles(articles, currentArticle.id);
+    }
+
+    let currentImageFit = "contain";
+
+    function applyArticleImageFit(fit) {
+      currentImageFit = fit || "contain";
+      const imgEl = document.getElementById("article-image");
+      const bgEl = document.getElementById("article-image-blur-bg");
+      const btnText = document.getElementById("btn-toggle-fit-text");
+      if (!imgEl) return;
+
+      if (bgEl && currentArticle && currentArticle.image) {
+        bgEl.style.backgroundImage = `url('${currentArticle.image}')`;
+      }
+
+      imgEl.className = "relative z-10 mx-auto transition-all duration-300";
+
+      if (currentImageFit === "contain") {
+        imgEl.classList.add("w-auto", "max-w-full", "h-auto", "max-h-[620px]", "object-contain", "shadow-2xl");
+        if (btnText) btnText.innerText = "Celá fotka (bez orezu)";
+      } else if (currentImageFit === "top") {
+        imgEl.classList.add("w-full", "h-[450px]", "sm:h-[540px]", "object-cover", "object-top");
+        if (btnText) btnText.innerText = "Zamerané na tvár (Hore)";
+      } else if (currentImageFit === "bottom") {
+        imgEl.classList.add("w-full", "h-[450px]", "sm:h-[540px]", "object-cover", "object-bottom");
+        if (btnText) btnText.innerText = "Spodok fotky";
+      } else {
+        imgEl.classList.add("w-full", "h-[450px]", "sm:h-[540px]", "object-cover", "object-center");
+        if (btnText) btnText.innerText = "Stred fotky";
+      }
+    }
+
+    function toggleArticleImageFitMode() {
+      const modes = ["contain", "top", "center"];
+      const nextIdx = (modes.indexOf(currentImageFit) + 1) % modes.length;
+      applyArticleImageFit(modes[nextIdx]);
     }
 
     function renderOtherArticles(articles, currentId) {

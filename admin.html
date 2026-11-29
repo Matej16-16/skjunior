@@ -683,7 +683,38 @@
                 <i class="fa-regular fa-image text-pink-600 mr-1"></i> Titulná fotka článku
               </label>
               <input type="file" id="art-image-file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-pink-50 file:text-pink-600 hover:file:bg-pink-100 cursor-pointer bg-slate-50 border border-slate-300 rounded-lg p-1.5 mb-1.5">
-              <input type="text" id="art-image" placeholder="alebo zadajte URL adresu fotky..." class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs">
+              <input type="text" id="art-image" oninput="updateArticleImagePreviewFit()" placeholder="alebo zadajte URL adresu fotky..." class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-xs">
+
+              <!-- Nastavenie zobrazenia / orezania fotky (aby nebola odseknutá tvár) -->
+              <div class="mt-2.5 p-3 bg-slate-100 border border-slate-300 rounded-xl space-y-2">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                  <label for="art-image-fit" class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                    <i class="fa-solid fa-crop text-pink-600"></i>
+                    <span>Orezanie & zameranie fotky v článku:</span>
+                  </label>
+                  <select id="art-image-fit" onchange="updateArticleImagePreviewFit()" class="bg-white border-2 border-pink-400 text-slate-900 rounded-lg px-2.5 py-1 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-pink-500">
+                    <option value="contain" selected>Celá fotka bez orezania (odporúčané pre postavy/portréty)</option>
+                    <option value="top">Zamerať na tvár / Vrch fotky (Top)</option>
+                    <option value="center">Stred fotky (Center)</option>
+                    <option value="bottom">Spodok fotky (Bottom)</option>
+                  </select>
+                </div>
+
+                <!-- Živý náhľad ako bude fotka orámovaná v článku -->
+                <div class="relative w-full h-36 bg-[#070D18] rounded-lg overflow-hidden border border-slate-300 flex items-center justify-center">
+                  <div id="art-image-live-preview-bg" class="absolute inset-0 bg-cover bg-center filter blur-md opacity-30 scale-110"></div>
+                  <img id="art-image-live-preview" src="SK_Junior_logo.jpg" alt="Náhľad orezania fotky" class="relative z-10 w-full h-full object-contain mx-auto transition-all duration-200">
+                  <span id="art-image-fit-badge" class="absolute bottom-2 left-2 z-20 bg-black/75 text-white text-[10px] font-bold px-2 py-0.5 rounded backdrop-blur-sm shadow">
+                    Náhľad: Celá fotka bez orezania
+                  </span>
+                </div>
+
+                <p class="text-[11px] text-slate-500 flex items-center gap-1">
+                  <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                  <span><b>Tip:</b> Režim <b>„Celá fotka bez orezania“</b> alebo <b>„Zamerať na tvár / Vrch fotky“</b> zabezpečí, že tvár hráča zostane 100% viditeľná a nebude zrezaná.</span>
+                </p>
+              </div>
+
               <div id="art-image-preview-box" class="hidden mt-2 p-2 bg-pink-50/50 border border-pink-200 rounded-lg flex items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5 overflow-hidden">
                   <div class="w-10 h-10 rounded bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0">
