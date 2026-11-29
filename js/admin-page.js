@@ -789,6 +789,9 @@ function renderAdminArticlesList() {
         </div>
       </div>
       <div class="flex items-center gap-1 shrink-0">
+        <a href="clanok.html?id=${encodeURIComponent(art.id)}" target="_blank" class="text-slate-400 hover:text-emerald-600 p-2 rounded-lg hover:bg-emerald-50 transition" title="Zobraziť článok a získať odkaz na sociálne siete">
+          <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+        </a>
         <button onclick="editArticleFromAdmin(${idx})" class="text-slate-400 hover:text-pink-600 p-2 rounded-lg hover:bg-pink-50 transition" title="Upraviť článok">
           <i class="fa-solid fa-pen-to-square text-sm"></i>
         </button>

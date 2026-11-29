@@ -562,7 +562,7 @@ function initHomeNewsMagazine() {
 
   container.innerHTML = `
     <div class="lg:col-span-7">
-      <div class="news-hero-card h-full min-h-[380px] lg:min-h-[460px] flex flex-col justify-end p-6 sm:p-8 relative group cursor-pointer" onclick="openArticleModal('${heroArt.id}')">
+      <div class="news-hero-card h-full min-h-[380px] lg:min-h-[460px] flex flex-col justify-end p-6 sm:p-8 relative group cursor-pointer" onclick="openArticlePage('${heroArt.id}')">
         <img src="${heroArt.image}" alt="${heroArt.title}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-60" onerror="this.onerror=null; this.src='SK_Junior_logo.jpg'">
         <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
         
@@ -576,14 +576,14 @@ function initHomeNewsMagazine() {
             </span>
           </div>
           <h3 class="text-3xl sm:text-4xl font-heading font-black text-white group-hover:text-pink-400 transition-colors leading-tight mb-3">
-            ${heroArt.title}
+            <a href="clanok.html?id=${encodeURIComponent(heroArt.id)}">${heroArt.title}</a>
           </h3>
           <p class="text-sm text-slate-300 line-clamp-2 max-w-2xl leading-relaxed mb-4">
             ${heroArt.excerpt}
           </p>
-          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-pink-400">
+          <a href="clanok.html?id=${encodeURIComponent(heroArt.id)}" class="inline-flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-pink-400">
             Čítať celý článok <i class="fa-solid fa-arrow-right"></i>
-          </span>
+          </a>
         </div>
       </div>
     </div>
@@ -592,7 +592,7 @@ function initHomeNewsMagazine() {
       ${sideArticles.map(art => {
         const d = new Date(art.date).toLocaleDateString("sk-SK", { day: "numeric", month: "numeric", year: "numeric" });
         return `
-          <div class="news-card-white p-4 flex gap-4 cursor-pointer group" onclick="openArticleModal('${art.id}')">
+          <div class="news-card-white p-4 flex gap-4 cursor-pointer group" onclick="openArticlePage('${art.id}')">
             <div class="w-28 sm:w-36 h-24 rounded-lg overflow-hidden shrink-0 bg-slate-900">
               <img src="${art.image}" alt="${art.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.onerror=null; this.src='SK_Junior_logo.jpg'">
             </div>
@@ -603,12 +603,12 @@ function initHomeNewsMagazine() {
                   <span class="text-[11px] text-slate-400">• ${d}</span>
                 </div>
                 <h4 class="font-bold text-sm text-slate-800 group-hover:text-pink-600 transition-colors line-clamp-2 leading-snug">
-                  ${art.title}
+                  <a href="clanok.html?id=${encodeURIComponent(art.id)}">${art.title}</a>
                 </h4>
               </div>
-              <span class="text-[11px] font-semibold text-slate-500 group-hover:text-pink-600 inline-flex items-center gap-1">
-                Zobraziť <i class="fa-solid fa-angle-right text-[9px]"></i>
-              </span>
+              <a href="clanok.html?id=${encodeURIComponent(art.id)}" class="text-[11px] font-semibold text-slate-500 group-hover:text-pink-600 inline-flex items-center gap-1">
+                Zobraziť článok <i class="fa-solid fa-angle-right text-[9px]"></i>
+              </a>
             </div>
           </div>
         `;
@@ -689,7 +689,7 @@ function renderArticles(searchQuery = "") {
   container.innerHTML = articles.map(art => {
     const d = formatDateDisplay(art.date);
     return `
-      <article class="news-card-white overflow-hidden flex flex-col justify-between group cursor-pointer" onclick="openArticleModal('${art.id}')">
+      <article class="news-card-white overflow-hidden flex flex-col justify-between group cursor-pointer" onclick="openArticlePage('${art.id}')">
         <div>
           <div class="relative h-48 overflow-hidden bg-slate-900">
             <img src="${art.image}" alt="${art.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='SK_Junior_logo.jpg'">
@@ -700,7 +700,7 @@ function renderArticles(searchQuery = "") {
           <div class="p-5">
             <span class="text-xs text-slate-400 block mb-1.5"><i class="fa-regular fa-calendar mr-1"></i> ${d}</span>
             <h3 class="text-lg font-bold text-slate-900 group-hover:text-[#FF3388] transition-colors line-clamp-2 mb-2">
-              ${art.title}
+              <a href="clanok.html?id=${encodeURIComponent(art.id)}">${art.title}</a>
             </h3>
             <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed mb-4">
               ${art.summary || art.excerpt || (art.content ? art.content.replace(/<[^>]*>/g, ' ').trim() : '')}
@@ -709,48 +709,21 @@ function renderArticles(searchQuery = "") {
         </div>
         <div class="px-5 pb-5 pt-0 flex items-center justify-between text-xs text-slate-500 border-t border-slate-100 pt-3">
           <span><i class="fa-solid fa-pen-nib text-[#FF3388] mr-1"></i> ${art.author || 'Redakcia ŠK Junior'}</span>
-          <span class="text-[#FF3388] font-bold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+          <a href="clanok.html?id=${encodeURIComponent(art.id)}" class="text-[#FF3388] font-bold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
             Čítať viac <i class="fa-solid fa-arrow-right text-[10px]"></i>
-          </span>
+          </a>
         </div>
       </article>
     `;
   }).join("");
 }
 
+function openArticlePage(articleId) {
+  window.location.href = `clanok.html?id=${encodeURIComponent(articleId)}`;
+}
+
 function openArticleModal(articleId) {
-  const art = (currentData.articles || []).find(a => a.id === articleId);
-  if (!art) return;
-
-  const modal = document.getElementById("article-modal");
-  const modalContent = document.getElementById("article-modal-content");
-  if (!modal || !modalContent) return;
-
-  const d = new Date(art.date).toLocaleDateString("sk-SK", { day: "numeric", month: "long", year: "numeric" });
-
-  modalContent.innerHTML = `
-    <div class="relative">
-      <img src="${art.image}" alt="${art.title}" class="w-full h-64 md:h-80 object-cover">
-      <span class="absolute top-4 left-4 bg-pink-600 text-white text-xs font-bold px-3 py-1 rounded shadow">
-        ${art.category}
-      </span>
-    </div>
-    <div class="p-6 md:p-8 bg-white">
-      <div class="flex items-center gap-4 text-xs text-slate-400 mb-3">
-        <span><i class="fa-regular fa-calendar text-pink-600 mr-1"></i> ${d}</span>
-        <span><i class="fa-solid fa-user text-pink-600 mr-1"></i> ${art.author || 'Redakcia'}</span>
-      </div>
-      <h2 class="text-3xl md:text-4xl font-heading font-black text-slate-900 mb-4 leading-tight">
-        ${art.title}
-      </h2>
-      <div class="prose max-w-none text-slate-700 space-y-4 leading-relaxed border-t border-slate-100 pt-5 text-sm">
-        ${art.content ? (art.content.includes('<') ? art.content : `<p>${art.content.replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>')}</p>`) : ''}
-      </div>
-    </div>
-  `;
-
-  modal.classList.remove("hidden");
-  document.body.classList.add("overflow-hidden");
+  openArticlePage(articleId);
 }
 
 function closeArticleModal() {
